@@ -1,103 +1,271 @@
+"use client";
 import Image from "next/image";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  FaWhatsapp, FaBars, FaTimes, 
+  FaTshirt, FaGift, FaBriefcase, FaBook, FaBirthdayCake, FaFileAlt, FaExpand, FaBullhorn 
+} from "react-icons/fa";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+  const images = [
+    "/sample1.jpg",
+    "/sample2.jpg",
+    "/sample3.jpg",
+    "/sample4.jpg",
+    "/sample5.jpg",
+    "/sample6.jpg",
+    "/sample7.jpg",
+    "/sample8.jpg",
+    "/sample9.jpg",
+    "/sample10.jpg",
+  ];
+
+  const displayedImages = showAll ? images : images.slice(0, 3);
+
+  const services = [
+    { name: "Custom Apparel Printing", icon: FaTshirt, desc: "T-shirts, hoodies, caps — personalized designs for everyone." },
+    { name: "Merchandise Printing", icon: FaGift, desc: "Mugs, tote bags, keychains — perfect for gifts or promotions." },
+    { name: "Business & Office Printing", icon: FaBriefcase, desc: "CVs, business cards, brochures, and professional documents." },
+    { name: "Academic & School Printing", icon: FaBook, desc: "School projects, assignments, posters, and certificates." },
+    { name: "Event Printing", icon: FaBirthdayCake, desc: "Invitations, banners, posters, and event signage." },
+    { name: "Document Printing & Copying", icon: FaFileAlt, desc: "Black & white or color printing for reports, presentations, and more." },
+    { name: "Large Format & Specialty Printing", icon: FaExpand, desc: "Posters, banners, canvas prints — custom finishes included." },
+    { name: "Promotional Material Printing", icon: FaBullhorn, desc: "Stickers, flyers, calendars, and marketing materials." },
+  ];
+
+  return (
+    <main className="min-h-screen bg-gray-50 text-gray-800 font-sans">
+      {/* Navbar */}
+      <nav className="flex justify-between items-center px-6 md:px-12 py-4 shadow-md sticky top-0 bg-white z-50">
+        <div className="flex items-center gap-2">
+          <Image src="/logo.png" alt="MyPrints Logo" width={40} height={40} />
+          <span className="text-xl font-bold text-blue-600">BoltPrint Studio</span>
+        </div>
+
+        <div className="hidden md:flex space-x-8 font-medium">
+          <a href="#services" className="hover:text-blue-600 transition underline">Services</a>
+          <a href="#work" className="hover:text-blue-600 transition underline">My Work</a>
+          <a href="#contact" className="hover:text-blue-600 transition underline">Contact</a>
+        </div>
+
+        <div className="md:hidden">
+          <button onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="md:hidden bg-white shadow-md absolute top-16 left-0 w-full flex flex-col items-center space-y-4 py-6 z-40">
+          <a href="#services" className="hover:text-blue-600 transition" onClick={() => setMenuOpen(false)}>Services</a>
+          <a href="#work" className="hover:text-blue-600 transition" onClick={() => setMenuOpen(false)}>My Work</a>
+          <a href="#contact" className="hover:text-blue-600 transition" onClick={() => setMenuOpen(false)}>Contact</a>
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="https://wa.me/27663931586"
+            className="flex items-center gap-2 bg-green-500 text-white px-6 py-2 rounded-full hover:bg-green-600 transition"
             target="_blank"
-            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+            <FaWhatsapp /> Chat
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+      )}
+
+      {/* Hero Section */}
+      <motion.section
+        className="h-[85vh] flex flex-col justify-center items-center text-center relative"
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        <div className="absolute inset-0">
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src="/hero-bg.jpg"
+            alt="Hero Background"
+            fill
+            className="object-cover opacity-20" // subtle light hero background
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        </div>
+        <div className="relative z-10 flex flex-col items-center max-w-3xl px-6">
+          <motion.h1
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-snug"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            We Print Your <span className="text-blue-600">Ideas</span>
+          </motion.h1>
+          <motion.p
+            className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-gray-700"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            Custom printing for T-shirts, Mugs, Bags, Caps & More — bring your vision to life.
+          </motion.p>
+          <motion.a
+            href="https://wa.me/27663931586"
+            className="mt-6 sm:mt-8 flex items-center gap-2 bg-green-500 text-white px-6 sm:px-8 py-2 sm:py-3 rounded-full shadow-md hover:bg-green-600 hover:scale-105 transition-transform duration-300"
+            target="_blank"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+          >
+            <FaWhatsapp size={20} /> Chat on WhatsApp
+          </motion.a>
+        </div>
+      </motion.section>
+
+      {/* Services Section */}
+      <motion.section
+        id="services"
+        className="py-16 px-6 md:px-12 bg-gray-50 text-center"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+      >
+        <h2 className="text-4xl font-bold mb-12 underline">Our Services</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {services.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <motion.div
+                key={index}
+                className="p-6 bg-white rounded-xl shadow-md group hover:shadow-xl hover:-translate-y-1 transition-transform duration-300"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+              >
+                <Icon size={36} className="text-blue-600 mb-3 mx-auto group-hover:text-blue-800 transition-colors duration-300" />
+                <h3 className="font-semibold text-xl mb-2">{service.name}</h3>
+                <p className="text-gray-600 text-sm">{service.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+        <div className="mt-12 flex justify-center">
+          <a
+            href="https://wa.me/27663931586"
+            className="flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-full shadow-md hover:bg-green-600 hover:scale-105 transition-transform duration-300"
+            target="_blank"
+          >
+            <FaWhatsapp size={20} /> Get a Quote
+          </a>
+        </div>
+      </motion.section>
+
+      {/* My Work Section */}
+      <section id="work" className="py-12 md:py-16 px-4 md:px-12 bg-white">
+        <h2 className="text-2xl md:text-4xl font-bold text-center mb-8 md:mb-12 underline">
+          My Work
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <AnimatePresence>
+            {displayedImages.map((img, index) => (
+              <motion.div
+                key={img}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+              >
+                <Image
+                  src={img}
+                  alt={`Sample work ${index + 1}`}
+                  width={500}
+                  height={500}
+                  className="rounded-xl shadow-md hover:scale-105 transition-transform"
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+        <div className="flex justify-center mt-8">
+          <button
+            onClick={() => setShowAll(!showAll)}
+            className="px-6 py-2 bg-blue-600 text-white rounded-full shadow-md hover:bg-blue-700 transition"
+          >
+            {showAll ? "Less" : "More"}
+          </button>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <motion.section
+        id="contact"
+        className="py-16 px-6 md:px-12 bg-gray-100 text-center"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+      >
+        <h2 className="text-4xl font-bold mb-8 underline">Contact Us</h2>
+        <p className="text-lg text-gray-700 mb-4">
+          Get in touch with us today — we’d love to help you with your printing needs.
+        </p>
+        <div className="space-y-2">
+          <p>Email: <span className="font-semibold">Joleenvergotine@gmail.com</span></p>
+          <p>Phone/WhatsApp: <span className="font-semibold">+27 66 393 1586</span></p>
+        </div>
+      </motion.section>
+
+     <footer className="bg-gray-900 text-gray-300 py-10 mt-12">
+  <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+    
+    {/* Logo / About */}
+    <div>
+      <h2 className="text-2xl font-bold text-white">BoltPrint Studio</h2>
+      <p className="mt-3 text-sm">
+        Quality printing services for businesses, schools, and individuals.
+      </p>
     </div>
+
+    {/* Quick Links */}
+    <div>
+      <h3 className="text-lg font-semibold text-white mb-3">Quick Links</h3>
+      <ul className="space-y-2">
+        <li><a href="#hero" className="hover:text-white">Home</a></li>
+        <li><a href="#services" className="hover:text-white">Services</a></li>
+        <li><a href="#work" className="hover:text-white">My Work</a></li>
+        <li><a href="#contact" className="hover:text-white">Contact</a></li>
+      </ul>
+    </div>
+
+    {/* Social / Contact */}
+    <div>
+      <h3 className="text-lg font-semibold text-white mb-3">Connect</h3>
+      <ul className="space-y-2">
+        <li>
+          <a href="https://wa.me/27663931586" target="_blank" className="hover:text-green-400">
+            WhatsApp
+          </a>
+        </li>
+        <li>
+          <a href="mailto:myprintcompany@email.com" className="hover:text-blue-400">
+            Email
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  {/* Bottom */}
+  <div className="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-400">
+    © {new Date().getFullYear()} BoltPrint Studio — All Rights Reserved.
+  </div>
+</footer>
+
+    </main>
   );
 }
+
+
+
+
